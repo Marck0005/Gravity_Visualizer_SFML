@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
+#include <iostream>
 #include "../include/Body.h"
 
 static constexpr float minMass = 0.01f;
@@ -60,6 +61,17 @@ void Body::update(float dt)
     // Reset acceleration after each frame
     // acceleration = sf::Vector2f(0.f, 0.f);
 }
+
+void Body::printBody()
+{
+    std::cout << "Cuerpo: " << this->getName() << "\n";
+    std::cout << "  Posicion: " << this->getPosition().x << ", " << this->getPosition().y << "\n";
+    std::cout << "  Masa: " << this->getMass() << "\n";
+    std::cout << "  Velocidad: " << this->getVelocity().x << ", " << this->getVelocity().y << "\n";
+    std::cout << "  Aceleracion: " << this->getAcceleration().x << ", " << this->getAcceleration().y << "\n";
+}
+
+
 
 void Body::addVelocity(const sf::Vector2f &vel)
 {

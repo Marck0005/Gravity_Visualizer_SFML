@@ -41,15 +41,6 @@ bool isColliding(const Body &a, const Body &b)
     return distSq <= radiusSum * radiusSum;
 }
 
-void printBody(Body body)
-{
-    std::cout << "Cuerpo: " << body.getName() << "\n";
-    std::cout << "  Posicion: " << body.getPosition().x << ", " << body.getPosition().y << "\n";
-    std::cout << "  Masa: " << body.getMass() << "\n";
-    std::cout << "  Velocidad: " << body.getVelocity().x << ", " << body.getVelocity().y << "\n";
-    std::cout << "  Aceleracion: " << body.getAcceleration().x << ", " << body.getAcceleration().y << "\n";
-}
-
 Body mergeBodies(const Body &body1, const Body &body2)
 {
 
@@ -83,7 +74,7 @@ Body mergeBodies(const Body &body1, const Body &body2)
     Body newBody(name_new, x_new, y_new, M, radius);
     newBody.addVelocity(v_new); // velocidad calculada
 
-    printBody(newBody);
+    newBody.printBody();
 
     return newBody;
 }

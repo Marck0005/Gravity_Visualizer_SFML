@@ -13,6 +13,8 @@ public:
     void update(float dt);
     void draw(sf::RenderWindow& window);
     void addVelocity(const sf::Vector2f& vel);
+    void printBody();
+
 
 
     // Getters
